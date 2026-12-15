@@ -1,5 +1,5 @@
 // "Defend this page!" - a tiny playable Tiny Kingdom Defense on the website.
-// Everything drawn here is real Tiny Swords pack art (Pixel Frog). Click / tap invaders to strike them,
+// Everything drawn here is real Tiny Swords pack art (Pixel Frog, incl. the Enemy Pack monsters). Click / tap monsters to strike them,
 // Space or the Volley button rains arrows, your knight fights on his own. Survive 6 waves.
 (function () {
 	"use strict";
@@ -16,10 +16,12 @@
 		tree: "images/game/tree.png", bush: "images/game/bush.png",
 		k_idle: "images/pack/knight_idle.png", k_run: "images/game/knight_run.png",
 		k_atk1: "images/pack/knight_attack.png", k_atk2: "images/game/knight_attack2.png",
-		r_run: "images/pack/red_run.png", r_atk: "images/pack/red_attack.png", r_guard: "images/pack/red_guard.png",
-		l_run: "images/game/red_lancer_run.png", l_atk: "images/game/red_lancer_attack.png",
-		a_run: "images/game/red_archer_run.png", a_shoot: "images/game/red_archer_shoot.png",
-		arrow_b: "images/game/arrow_blue.png", arrow_r: "images/game/arrow_red.png",
+		g_idle: "images/game/monsters/gnome_idle.png", g_run: "images/game/monsters/gnome_run.png", g_atk: "images/game/monsters/gnome_attack.png",
+		t_idle: "images/game/monsters/torch_goblin_idle.png", t_run: "images/game/monsters/torch_goblin_run.png", t_atk: "images/game/monsters/torch_goblin_attack.png",
+		s_idle: "images/game/monsters/slingshot_gnome_idle.png", s_run: "images/game/monsters/slingshot_gnome_run.png", s_shoot: "images/game/monsters/slingshot_gnome_shoot.png",
+		p_idle: "images/game/monsters/spider_idle.png", p_run: "images/game/monsters/spider_run.png", p_atk: "images/game/monsters/spider_attack.png",
+		m_run: "images/game/monsters/minotaur_walk.png", m_atk: "images/game/monsters/minotaur_attack.png",
+		arrow_b: "images/game/arrow_blue.png", acorn: "images/game/monsters/acorn.png",
 		dust: "images/pack/dust.png", dust2: "images/game/dust2.png", spark: "images/game/spark.png",
 		boom: "images/game/explosion.png", target: "images/game/target.png",
 		bar: "images/game/bar_base.png", fill: "images/game/bar_fill.png", ribbon: "images/ui/ribbon_red.png",
@@ -34,20 +36,23 @@
 		IMG[k] = im;
 	});
 
-	// Unit types. fw = frame size, ax/ay = where the feet are inside a frame.
+	// Monster types (Tiny Swords Enemy Pack). fw = frame size, ax/ay = where the feet are inside a
+	// frame, cy = height of the body's middle (click target), kx = how far the knight stands off.
 	var TYPES = {
-		warrior: {run: "r_run", runN: 6, atk: "r_atk", atkN: 4, fw: 192, ax: 96, ay: 136, hp: 3, speed: 52, dmg: 1, atkTime: 0.9, pts: 10, r: 30},
-		lancer: {run: "l_run", runN: 6, atk: "l_atk", atkN: 3, fw: 320, ax: 160, ay: 198, hp: 2, speed: 105, dmg: 1, atkTime: 0.8, pts: 15, r: 32},
-		archer: {run: "a_run", runN: 4, atk: "a_shoot", atkN: 8, fw: 192, ax: 96, ay: 136, hp: 2, speed: 44, dmg: 1, atkTime: 1.7, pts: 15, r: 28, ranged: true},
-		brute: {run: "r_run", runN: 6, atk: "r_atk", atkN: 4, fw: 192, ax: 96, ay: 136, hp: 26, speed: 26, dmg: 3, atkTime: 1.1, pts: 250, r: 30, scale: 1.8}
+		gnome: {idle: "g_idle", idleN: 8, run: "g_run", runN: 6, atk: "g_atk", atkN: 7, fw: 192, ax: 96, ay: 127, hp: 2, speed: 60, dmg: 1, atkTime: 0.8, pts: 8, r: 24, cy: 24},
+		torch: {idle: "t_idle", idleN: 8, run: "t_run", runN: 6, atk: "t_atk", atkN: 8, fw: 192, ax: 96, ay: 133, hp: 3, speed: 52, dmg: 1, atkTime: 0.9, pts: 10, r: 28, cy: 30},
+		spider: {idle: "p_idle", idleN: 8, run: "p_run", runN: 5, atk: "p_atk", atkN: 8, fw: 192, ax: 96, ay: 137, hp: 2, speed: 105, dmg: 1, atkTime: 0.8, pts: 15, r: 32, cy: 26},
+		sling: {idle: "s_idle", idleN: 10, run: "s_run", runN: 6, atk: "s_shoot", atkN: 9, fw: 192, ax: 96, ay: 137, hp: 2, speed: 44, dmg: 1, atkTime: 1.7, pts: 15, r: 26, cy: 26, ranged: true},
+		minotaur: {run: "m_run", runN: 8, atk: "m_atk", atkN: 12, fw: 320, ax: 160, ay: 214, hp: 45, speed: 26, dmg: 4, atkTime: 1.4, pts: 500, r: 50, cy: 62, kx: 74, barY: 172, boss: true}
 	};
+	var KINDS = ["gnome", "torch", "spider", "sling"];
 	var WAVES = [
-		{warrior: 7, gap: 1.2},
-		{warrior: 10, lancer: 4, gap: 0.9},
-		{warrior: 10, archer: 5, lancer: 5, gap: 0.72},
-		{warrior: 14, archer: 7, lancer: 7, gap: 0.58},
-		{warrior: 16, archer: 8, lancer: 10, gap: 0.48},
-		{brute: 2, warrior: 16, archer: 9, lancer: 10, gap: 0.42}
+		{gnome: 4, torch: 3, gap: 1.2},
+		{gnome: 4, torch: 6, spider: 4, gap: 0.9},
+		{gnome: 4, torch: 6, sling: 5, spider: 5, gap: 0.72},
+		{gnome: 6, torch: 8, sling: 7, spider: 7, gap: 0.58},
+		{gnome: 6, torch: 10, sling: 8, spider: 10, gap: 0.48},
+		{minotaur: 1, gnome: 6, torch: 10, sling: 9, spider: 10, gap: 0.42}
 	];
 	var CASTLE_HP = 30, VOLLEY_CD = 12, BEST_KEY = "tkd-web-defend-best";
 	var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,9 +90,9 @@
 			sheep: [{x: 70, y: ISLE_Y + 60, t: 0}, {x: 115, y: ISLE_Y + 158, t: 0.7}]
 		};
 		if (mode === "idle") {  // a calm scene behind the start panel
-			g.foes.push(makeFoe("warrior", W - 150, ISLE_Y + 70, "guard"));
-			g.foes.push(makeFoe("archer", W - 90, ISLE_Y + 120, "guard"));
-			g.foes.push(makeFoe("lancer", W - 190, ISLE_Y + 150, "guard"));
+			g.foes.push(makeFoe("torch", W - 150, ISLE_Y + 70, "guard"));
+			g.foes.push(makeFoe("sling", W - 90, ISLE_Y + 120, "guard"));
+			g.foes.push(makeFoe("gnome", W - 200, ISLE_Y + 150, "guard"));
 		}
 		updateVolley();
 	}
@@ -103,9 +108,9 @@
 		g.wave = n;
 		var w = WAVES[n - 1];
 		var q = [];
-		["warrior", "lancer", "archer"].forEach(function (k) { for (var i = 0; i < (w[k] || 0); i++) q.push(k); });
+		KINDS.forEach(function (k) { for (var i = 0; i < (w[k] || 0); i++) q.push(k); });
 		for (var i = q.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = q[i]; q[i] = q[j]; q[j] = t; }
-		for (var b = 0; b < (w.brute || 0); b++) q.splice(Math.floor(q.length * (b + 1) / (w.brute + 1)), 0, "brute");
+		for (var b = 0; b < (w.minotaur || 0); b++) q.splice(Math.floor(q.length * (b + 1) / (w.minotaur + 1)), 0, "minotaur");
 		g.queue = q;
 		g.gap = w.gap * Math.max(0.75, Math.min(1.5, 700 / (W - FRONT)));  // short runway (phones) = slower spawns
 		g.spawnT = 0.4;
@@ -144,12 +149,12 @@
 			g.combo = g.comboT > 0 ? g.combo + 1 : 1;
 			g.comboT = 1.3;
 			pts *= Math.min(g.combo, 6);
-			if (g.combo >= 2) text(f.x, f.y - 92 * f.scale, "COMBO x" + Math.min(g.combo, 6), "#f0c75e", 20 + Math.min(g.combo, 6) * 2);
+			if (g.combo >= 2) text(f.x, f.y - (f.d.cy + 66) * f.scale, "COMBO x" + Math.min(g.combo, 6), "#f0c75e", 20 + Math.min(g.combo, 6) * 2);
 		} else pts = Math.ceil(pts / 2);
 		g.score += pts;
-		text(f.x, f.y - 62 * f.scale, "+" + pts);
-		fx("dust", 8, f.x, f.y + 6, 0.5, 1.2 * f.scale, 64);
-		if (f.type === "brute") {
+		text(f.x, f.y - (f.d.cy + 36) * f.scale, "+" + pts);
+		fx("dust", 8, f.x, f.y + 6, 0.5, (f.d.boss ? 2.2 : 1.2) * f.scale, 64);
+		if (f.d.boss) {
 			for (var i = 0; i < 4; i++) fx("boom", 8, f.x + rnd(-40, 40), f.y - rnd(10, 70), 0.7, 0.8, 192);
 			g.shake = 0.5;
 		}
@@ -165,7 +170,7 @@
 		var hit = null;
 		g.foes.forEach(function (f) {
 			if (f.state === "dead" || f.state === "guard") return;
-			var cy = f.y - 34 * f.scale - f.hop * 60;
+			var cy = f.y - f.d.cy * f.scale - f.hop * 60;
 			var dx = p.x - f.x, dy = p.y - cy, r = (f.d.r + slack) * f.scale;
 			if (dx * dx + dy * dy <= r * r && (!hit || f.y > hit.y)) hit = f;
 		});
@@ -267,7 +272,7 @@
 				if (!f.shot && frac >= (f.d.ranged ? 0.7 : 0.55)) {
 					f.shot = true;
 					if (f.d.ranged) {
-						g.arrows.push({img: "arrow_r", x0: f.x - 20, y0: f.y - 50, x1: CASTLE_X + rnd(-60, 70), y1: ISLE_Y + rnd(0, 70), t: 0, dur: 0.8, arc: 110,
+						g.arrows.push({img: "acorn", frames: 4, x0: f.x - 20, y0: f.y - 44, x1: CASTLE_X + rnd(-60, 70), y1: ISLE_Y + rnd(0, 70), t: 0, dur: 0.8, arc: 110,
 							hit: function (a) { fx("spark", 8, a.x1, a.y1, 0.3, 0.8, 64); damageCastle(1); }});
 					} else damageCastle(f.d.dmg);
 				}
@@ -289,15 +294,15 @@
 				k.target = near;
 			}
 			var tx, ty, tgt = k.target;
-			if (tgt) { tx = tgt.x - 44 * tgt.scale; ty = tgt.y; } else { tx = FRONT + 60; ty = (LANE_TOP + LANE_BOT) / 2; }
+			if (tgt) { tx = tgt.x - (tgt.d.kx || 44) * tgt.scale; ty = tgt.y; } else { tx = FRONT + 60; ty = (LANE_TOP + LANE_BOT) / 2; }
 			var dx = tx - k.x, dy = ty - k.y, dist = Math.sqrt(dx * dx + dy * dy);
 			if (k.state === "attack") {
 				k.swing += dt;
 				if (!k.hitDone && k.swing >= 0.22) {
 					k.hitDone = true;
-					if (tgt && Math.abs(tgt.x - k.x) < 75 * tgt.scale && Math.abs(tgt.y - k.y) < 34) {
+					if (tgt && Math.abs(tgt.x - k.x) < ((tgt.d.kx || 44) + 31) * tgt.scale && Math.abs(tgt.y - k.y) < 34) {
 						hurt(tgt, 1, false);
-						fx("spark", 8, tgt.x - 10, tgt.y - 34 * tgt.scale, 0.3, 0.6, 64);
+						fx("spark", 8, tgt.x - 10, tgt.y - tgt.d.cy * tgt.scale, 0.3, 0.6, 64);
 					}
 				}
 				if (k.swing >= 0.45) { k.state = "idle"; k.cd = 0.12; }
@@ -353,7 +358,7 @@
 			showPanel(won ? "You held the line!" : "Your castle fell!",
 				(won ? "All 6 waves beaten." : "You reached wave " + g.wave + " of 6.") +
 				"<br>Score <b>" + g.score + "</b>" + (rec ? " &nbsp;<span class=\"new-best\">NEW BEST!</span>" : " &nbsp;(best " + b + ")") +
-				"<br>The real game has 5 islands, a hero that levels up, buildings, an army and online co-op.",
+				"<br>The real game has 5 islands, 20 kinds of monsters, a hero that levels up, buildings, an army and online co-op.",
 				won ? "Play again" : "Try again", true);
 		}, won ? 1400 : 1800);
 	}
@@ -466,7 +471,7 @@
 		// hover target corners
 		if (g.hover && g.hover.state !== "dead" && g.mode === "play") {
 			var h = g.hover, pulse = 1 + Math.sin(g.t * 10) * 0.05;
-			drawFrame("target", 1, 0, 128, 128, h.x, h.y - 34 * h.scale - h.hop * 60, 64, 64, 0.62 * h.scale * pulse);
+			drawFrame("target", 1, 0, 128, 128, h.x, h.y - h.d.cy * h.scale - h.hop * 60, 64, 64, (h.d.boss ? 1.1 : 0.62) * h.scale * pulse);
 		}
 		ctx.restore();
 
@@ -479,7 +484,12 @@
 			ctx.save();
 			ctx.translate(Math.round(x), Math.round(y + bob));
 			ctx.rotate(Math.atan2(vy, vx));
-			if (IMG[a.img].complete) ctx.drawImage(IMG[a.img], -32, -32, 64, 64);
+			if (IMG[a.img].complete) {
+				if (a.frames) {  // a spinning projectile strip (acorn)
+					ctx.rotate(a.t * 14);
+					ctx.drawImage(IMG[a.img], (Math.floor(a.t * 12) % a.frames) * 64, 0, 64, 64, -32, -32, 64, 64);
+				} else ctx.drawImage(IMG[a.img], -32, -32, 64, 64);
+			}
 			ctx.restore();
 		});
 		// effects
@@ -529,26 +539,29 @@
 		}
 		var key, n, i;
 		if (f.state === "guard" || f.state === "cheer") {
-			if (f.type === "warrior" || f.type === "brute") { key = "r_guard"; n = 6; i = (f.t * 7) % 6; }
+			if (d.idle) { key = d.idle; n = d.idleN; i = (f.t * 9) % n; }
 			else { key = d.run; n = d.runN; i = 0; }
 		} else if (f.state === "attack") { key = d.atk; n = d.atkN; i = f.atk / d.atkTime * n; }
 		else { key = d.run; n = d.runN; i = (f.t * (d.speed > 80 ? 14 : 10)) % n; }
-		var fw = key === "r_guard" ? 192 : d.fw;
+		var fw = d.fw;
 		// shadow
 		ctx.save();
 		ctx.globalAlpha = 0.25 * alpha;
 		ctx.fillStyle = "#14303a";
 		ctx.beginPath();
-		ctx.ellipse(f.x, f.y + 2, 22 * s, 6 * s, 0, 0, Math.PI * 2);
+		ctx.ellipse(f.x, f.y + 2, (d.boss ? 40 : 22) * s, (d.boss ? 10 : 6) * s, 0, 0, Math.PI * 2);
 		ctx.fill();
 		ctx.restore();
-		drawFrame(key, n, i, fw, fw, f.x, f.y + hopY, key === "r_guard" ? 96 : d.ax, key === "r_guard" ? 136 : d.ay, s, true, alpha);
+		drawFrame(key, n, i, fw, fw, f.x, f.y + hopY, d.ax, d.ay, s, true, alpha);
 		if (f.flash > 0) {
 			ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.7;
 			drawFrame(key, n, i, fw, fw, f.x, f.y + hopY, d.ax, d.ay, s, true);
 			ctx.restore();
 		}
-		if (f.hp < d.hp && f.type === "brute") drawBar(f.x - 60, f.y - 150, 120, f.hp / d.hp);
+		if (d.boss) {
+			drawBar(f.x - 70, f.y - d.barY - 34, 140, f.hp / d.hp);
+			label("Minotaur", f.x, f.y - d.barY - 42, 16, "#fffbea");
+		}
 	}
 
 	// ------------------------------------------------------------------ panels
@@ -584,9 +597,9 @@
 
 	resize();
 	newGame("idle");
-	showPanel("Invaders incoming!",
-		"Invaders are landing on this island. <b>Click or tap them</b> to strike them down before they reach your castle." +
-		"<br>Press <b>Space</b> for an arrow volley. Your knight fights alongside you. Survive 6 waves!",
+	showPanel("Monsters incoming!",
+		"Gnomes, goblins and spiders are landing on this island. <b>Click or tap them</b> to strike them down before they reach your castle." +
+		"<br>Press <b>Space</b> for an arrow volley. Your knight fights alongside you. Survive 6 waves, and beware the Minotaur!",
 		"Play now", false);
 	kick();
 })();

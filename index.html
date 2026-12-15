@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Tiny Kingdom Defense</title>
-	<meta name="description" content="Gather, build and defend your island castle against waves of invaders, alone or with friends. A free pixel-art castle defense game for Windows, with online co-op, versus, a new Daily Challenge every day and 21 achievements.">
+	<meta name="description" content="Gather, build and defend your island castle against waves of sea monsters, alone or with friends. A free pixel-art castle defense game for Windows, with online co-op, versus, a new Daily Challenge every day and 27 achievements.">
 	<meta property="og:title" content="Tiny Kingdom Defense">
 	<meta property="og:description" content="Gather, build and defend your island castle, alone or with friends. Free for Windows.">
 	<meta property="og:image" content="https://tinykingdomdefense.crabdance.com/images/shots/02_battle.png">
@@ -53,7 +53,7 @@
 			<p class="light-text">A tiny taste of the battle, right here in your browser.</p>
 		</div>
 		<div class="play-stage" id="play-stage">
-			<canvas id="play-canvas" aria-label="Mini-game: click the red invaders before they reach the blue castle"></canvas>
+			<canvas id="play-canvas" aria-label="Mini-game: click the monsters before they reach the blue castle"></canvas>
 			<div class="play-overlay" id="play-overlay" hidden></div>
 		</div>
 		<div class="play-controls">
@@ -67,11 +67,11 @@
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="title-text">Your tiny kingdom</h2>
-			<p class="light-text">Your castle stands on a floating island, and invaders are coming from the sea.
+			<p class="light-text">Your castle stands on a floating island, and monsters are sailing in from the sea.
 			Gather, build, raise an army and hold the line for 12 waves.</p>
 		</div>
 		<div class="wood">
-			<img src="images/gameplay.gif" width="960" height="540" alt="Blue soldiers and red invaders clash next to a castle on a grassy island">
+			<img src="images/gameplay.gif" width="960" height="540" alt="Blue soldiers clash with a Minotaur and a band of goblins and monsters in a forest clearing">
 		</div>
 	</div>
 </section>
@@ -103,10 +103,10 @@
 		<article class="paper feature">
 			<div class="art">
 				<i class="sp" style="--img:url(images/pack/knight_guard.png); --n:6; --w:192px; --h:192px; --t:0.8s; margin-bottom:-56px"></i>
-				<i class="sp flip" style="--img:url(images/pack/red_run.png); --n:6; --w:192px; --h:192px; --t:0.6s; margin:0 0 -56px -100px"></i>
+				<i class="sp flip" style="--img:url(images/game/monsters/torch_goblin_run.png); --n:6; --w:192px; --h:192px; --t:0.6s; margin:0 0 -56px -100px"></i>
 			</div>
 			<h3>Defend</h3>
-			<p>Invaders land on your shores, wave after wave. Call a wave early for bonus gold, if you dare.</p>
+			<p>Monster invasions land on your shores by boat: gnomes, goblins, giant bats, a Minotaur and finally the mighty Troll. Call a wave early for bonus gold, if you dare.</p>
 		</article>
 		<article class="paper feature">
 			<div class="art">
@@ -116,7 +116,7 @@
 				</div>
 			</div>
 			<h3>Five islands</h3>
-			<p>From little Sunny Cove to The Great Realm, plus endless random ones, on Easy, Normal or Hard. Earn 21 achievements along the way.</p>
+			<p>From little Sunny Cove to The Great Realm, plus endless random ones, on Easy, Normal or Hard. Earn 27 achievements along the way.</p>
 		</article>
 		<article class="paper feature">
 			<div class="art avatars">
@@ -124,9 +124,19 @@
 				<img src="images/pack/avatar_11.png" width="256" height="256" alt="Yellow player">
 				<img src="images/pack/avatar_16.png" width="256" height="256" alt="Purple player">
 				<img src="images/pack/avatar_21.png" width="256" height="256" alt="Black player">
+				<img src="images/pack/avatar_06.png" width="256" height="256" alt="Red player">
 			</div>
 			<h3>Play together</h3>
-			<p>Online co-op and versus for up to 4 players. No IP addresses: share a 5-letter room code or use Quick Match.</p>
+			<p>Online co-op and versus for up to 5 players. No IP addresses: share a 5-letter room code or use Quick Match.</p>
+		</article>
+		<article class="paper feature wide">
+			<div class="art">
+				<img src="images/pack/castle_blue.png" width="320" height="256" alt="A blue castle" style="width:200px;height:auto">
+				<i class="sp flip" style="--img:url(images/game/monsters/minotaur_attack.png); --n:12; --w:240px; --h:240px; --t:1.2s; margin:0 0 -70px -60px"></i>
+				<i class="sp flip" style="--img:url(images/game/monsters/torch_goblin_run.png); --n:6; --w:160px; --h:160px; --t:0.6s; margin:0 0 -46px -60px"></i>
+			</div>
+			<h3>Monster Raid</h3>
+			<p>Flip sides and lead the monsters. Fill your boats at the War Table, pick the beaches, and send a Warlord (Minotaur, Hex Shaman or Troll) to tear down five human kingdoms. Every win adds new monsters to your fleet.</p>
 		</article>
 	</div>
 </section>
@@ -136,14 +146,16 @@
 	<div class="wrap">
 		<div class="section-title">
 			<h2 class="title-text">Daily Challenge</h2>
-			<p class="light-text">A new quick game every day, the same for everyone. Post your score and climb today's leaderboard.</p>
+			<p class="light-text">A new quick game every day, the same for everyone, with a Hero of the Day, a Blessing and a Curse. Post your score, climb today's leaderboard and earn Glory for new kingdom colours.</p>
 		</div>
 		<div class="daily">
 			<div class="slate today">
 				<h3>TODAY'S CHALLENGE</h3>
 				<div class="mode" id="today-mode">Hero Rush</div>
 				<p class="twist" id="today-twist"></p>
+				<p class="twist curse" id="today-curse" hidden></p>
 				<p id="today-desc"></p>
+				<p id="today-hero" hidden></p>
 				<p id="today-island"></p>
 				<p>Next challenge in<br><span class="count" id="today-count">--:--:--</span></p>
 				<a class="btn small-btn" href="https://isajakeyy.itch.io/tiny-kingdom-defense">Play it</a>
@@ -152,18 +164,18 @@
 				<div class="modes">
 					<figure class="mode-card" data-mode="hero" style="margin:0">
 						<button type="button" data-full="images/shots/11_hero_rush.png" data-caption="Hero Rush: just your hero against an endless horde.">
-							<img class="shot" src="images/shots/11_hero_rush.png" width="1920" height="1080" alt="Hero Rush: a knight surrounded by red invaders">
+							<img class="shot" src="images/shots/11_hero_rush.png" width="1920" height="1080" alt="Hero Rush: a lancer surrounded by monsters">
 						</button>
 						<h4>Hero Rush</h4>
 						<p>Just your hero against an endless horde. Survive as long as you can!</p>
 						<span class="today-tag">TODAY</span>
 					</figure>
 					<figure class="mode-card" data-mode="siege" style="margin:0">
-						<button type="button" data-full="images/shots/09_siege.png" data-caption="Siege: lead an army and tear down the Red kingdom's castle.">
-							<img class="shot" src="images/shots/09_siege.png" width="1920" height="1080" alt="Siege: a blue army attacking a burning red castle">
+						<button type="button" data-full="images/shots/09_siege.png" data-caption="Siege: lead an army and tear down the goblin camp.">
+							<img class="shot" src="images/shots/09_siege.png" width="1920" height="1080" alt="Siege: a blue army attacking the goblin hut of a monster camp">
 						</button>
 						<h4>Siege</h4>
-						<p>Lead an army and tear down the Red castle, as fast as you can.</p>
+						<p>Spend your War Chest on an army and tear down the monster camp, as fast as you can.</p>
 						<span class="today-tag">TODAY</span>
 					</figure>
 					<figure class="mode-card" data-mode="gold" style="margin:0">
@@ -171,7 +183,15 @@
 							<img class="shot" src="images/shots/12_gold_rush.png" width="1920" height="1080" alt="Gold Rush: pawns mining while raiders land">
 						</button>
 						<h4>Gold Rush</h4>
-						<p>Mine the most gold in 5 minutes while raiders hunt your pawns.</p>
+						<p>Pick a head start, then mine the most gold in 5 minutes while raiders hunt your pawns.</p>
+						<span class="today-tag">TODAY</span>
+					</figure>
+					<figure class="mode-card" data-mode="raid" style="margin:0">
+						<button type="button" data-full="images/shots/18_raid_battle.png" data-caption="Raid of the Day: lead today's Warlord against a human kingdom.">
+							<img class="shot" src="images/shots/18_raid_battle.png" width="1920" height="1080" alt="Raid of the Day: monsters storming a blue castle">
+						</button>
+						<h4>Raid of the Day</h4>
+						<p>You are the monsters! Lead today's Warlord and topple the castle, fast.</p>
 						<span class="today-tag">TODAY</span>
 					</figure>
 				</div>
@@ -236,13 +256,19 @@
 			<p class="light-text">Click one to see it full size.</p>
 		</div>
 		<div class="gallery">
-			<figure style="margin:0"><button type="button" data-full="images/shots/02_battle.png" data-caption="Hold your base against the invaders.">
+			<figure style="margin:0"><button type="button" data-full="images/shots/02_battle.png" data-caption="Hold your base against the monsters.">
 				<img src="images/shots/02_battle.png" width="1920" height="1080" alt="A built-up base fighting off a wave"></button>
 				<figcaption class="light-text">Hold your base</figcaption></figure>
+			<figure style="margin:0"><button type="button" data-full="images/shots/15_war_table.png" data-caption="Monster Raid: plan your fleet at the War Table, then pick the beaches.">
+				<img src="images/shots/15_war_table.png" width="1920" height="1080" alt="The War Table: four boats of monsters and the island's beaches"></button>
+				<figcaption class="light-text">Plan your raid</figcaption></figure>
+			<figure style="margin:0"><button type="button" data-full="images/shots/17_hex_sheep.png" data-caption="The Hex Shaman Warlord turns the kingdom's soldiers into sheep.">
+				<img src="images/shots/17_hex_sheep.png" width="1920" height="1080" alt="The Hex Shaman beside soldiers turned into sheep"></button>
+				<figcaption class="light-text">Hex them into sheep</figcaption></figure>
 			<figure style="margin:0"><button type="button" data-full="images/shots/04_island_overview.png" data-caption="A whole island from above.">
 				<img src="images/shots/04_island_overview.png" width="1920" height="1080" alt="A whole island seen from above"></button>
 				<figcaption class="light-text">Hand-shaped islands</figcaption></figure>
-			<figure style="margin:0"><button type="button" data-full="images/shots/08_daily_challenge.png" data-caption="The Daily Challenge: today's mode, twist and leaderboard.">
+			<figure style="margin:0"><button type="button" data-full="images/shots/08_daily_challenge.png" data-caption="The Daily Challenge: today's mode, hero, Blessing, Curse and leaderboard.">
 				<img src="images/shots/08_daily_challenge.png" width="1920" height="1080" alt="The Daily Challenge panel with today's mode and leaderboard"></button>
 				<figcaption class="light-text">A new challenge every day</figcaption></figure>
 			<figure style="margin:0"><button type="button" data-full="images/shots/05_island_picker.png" data-caption="Pick an island and a difficulty.">
@@ -254,15 +280,15 @@
 			<figure style="margin:0"><button type="button" data-full="images/shots/07_play_online.png" data-caption="Play online: room codes, Quick Match and Epic friends.">
 				<img src="images/shots/07_play_online.png" width="1920" height="1080" alt="The Play Online menu"></button>
 				<figcaption class="light-text">Play with friends</figcaption></figure>
-			<figure style="margin:0"><button type="button" data-full="images/shots/09_siege.png" data-caption="Daily Siege: lead an army against the Red kingdom's castle.">
-				<img src="images/shots/09_siege.png" width="1920" height="1080" alt="A Daily Challenge siege on the Red castle"></button>
+			<figure style="margin:0"><button type="button" data-full="images/shots/09_siege.png" data-caption="Daily Siege: lead an army against the monster camp.">
+				<img src="images/shots/09_siege.png" width="1920" height="1080" alt="A Daily Challenge siege on the goblin camp"></button>
 				<figcaption class="light-text">Lay siege</figcaption></figure>
 			<figure style="margin:0"><button type="button" data-full="images/shots/11_hero_rush.png" data-caption="Daily Hero Rush: just your hero against an endless horde.">
 				<img src="images/shots/11_hero_rush.png" width="1920" height="1080" alt="A hero fighting off a horde in Hero Rush"></button>
 				<figcaption class="light-text">Survive the rush</figcaption></figure>
-			<figure style="margin:0"><button type="button" data-full="images/shots/14_achievements.png" data-caption="21 achievements, each with its own picture.">
+			<figure style="margin:0"><button type="button" data-full="images/shots/14_achievements.png" data-caption="27 achievements, each with its own picture.">
 				<img src="images/shots/14_achievements.png" width="1920" height="1080" alt="The Achievements list"></button>
-				<figcaption class="light-text">21 achievements</figcaption></figure>
+				<figcaption class="light-text">27 achievements</figcaption></figure>
 		</div>
 	</div>
 </section>
@@ -306,21 +332,44 @@
 	var EPOCH = 1793491200;  // day 0 = 2026-11-01 UTC
 	var MODES = [
 		{id: "hero", name: "Hero Rush", desc: "Just your hero against an endless horde. Survive as long as you can!"},
-		{id: "siege", name: "Siege", desc: "Lead an army and tear down the Red kingdom's castle, as fast as you can."},
+		{id: "siege", name: "Siege", desc: "Lead an army and tear down the goblin camp, as fast as you can."},
 		{id: "gold", name: "Gold Rush", desc: "Mine the most gold in 5 minutes while raiders hunt your pawns."}
 	];
 	var TWISTS = [  // same order as Game.DAILY_TWISTS
 		{name: "Swift Foes", desc: "Every enemy runs 30% faster.", modes: ["hero", "siege", "gold"]},
 		{name: "Iron Horde", desc: "Fewer enemies, but each one is much tougher.", modes: ["hero", "siege", "gold"]},
-		{name: "Arrow Storm", desc: "Almost every enemy is an archer.", modes: ["hero", "siege", "gold"]},
-		{name: "Lance Charge", desc: "Lots of lancers among the enemy.", modes: ["hero", "siege", "gold"]},
+		{name: "Arrow Storm", desc: "Almost every monster attacks from range: acorns, bones, harpoons and hexes.", modes: ["hero", "siege", "gold"]},
+		{name: "Stampede", desc: "Lots of heavy monsters: bears, pandas, turtles and pig riders.", modes: ["hero", "siege", "gold"]},
 		{name: "The Horde", desc: "Twice as many enemies, but they are weaker.", modes: ["hero", "siege", "gold"]},
-		{name: "Glass Castle", desc: "Your castle has half its health.", siege: "The Red castle has half its health. Be quick!", modes: ["siege", "gold"]},
+		{name: "Glass Castle", desc: "Your castle has half its health.", siege: "The goblin hut has half its health. Be quick!", modes: ["siege", "gold"]},
 		{name: "Boom Times", desc: "Pawns work 30% faster, but the raids are bigger.", modes: ["gold"]},
-		{name: "No Rest", desc: "The enemy attacks twice as often.", siege: "Red reinforcements arrive twice as often.", modes: ["hero", "siege", "gold"]},
+		{name: "No Rest", desc: "The enemy attacks twice as often.", siege: "Monster reinforcements arrive twice as often.", modes: ["hero", "siege", "gold"]},
 		{name: "Veteran", desc: "Your hero starts at level 4.", modes: ["hero", "siege"]}
 	];
-	var ISLANDS = ["Sunny Cove", "Twin Hills", "Autumn Ridge"];
+	var V2_FROM = 44;  // Game.DAILY_V2_FROM (2026-12-15 UTC): 4 modes, Hero of the Day, Blessing + Curse
+	var MODES_V2 = MODES.concat([{id: "raid", name: "Raid of the Day", desc: "You are the monsters! Plan today's fleet with today's Warlord, then storm the kingdom."}]);
+	var BLESSINGS = [  // same order as Game.DAILY_BLESSINGS
+		{name: "Vampire Blade", desc: "Your hero heals 25% of the damage it deals.", raid: "Your Warlord heals 25% of the damage it deals.", modes: ["hero", "siege", "raid"]},
+		{name: "Second Wind", desc: "Your hero gets back up once, at half health.", raid: "Your Warlord gets back up once, at half health.", modes: ["hero", "siege", "raid"]},
+		{name: "War Horn", desc: "Every 30 seconds a war horn sounds: your whole army attacks faster for 6 seconds.", modes: ["siege", "gold", "raid"]},
+		{name: "Rich Veins", desc: "Gold stones give twice as much gold per trip.", modes: ["gold"]},
+		{name: "Militia", desc: "Pawns fight back: anyone who hits a pawn gets stabbed.", modes: ["gold"]},
+		{name: "Bounty", desc: "Every 10 enemies defeated, your hero gains a level.", modes: ["hero", "siege"]}
+	];
+	var CURSES = [  // same order as Game.DAILY_CURSES
+		{name: "Exploding Dead", desc: "Fallen enemies blow up a second later and hurt everyone nearby. Step out of the red ring!", modes: ["hero", "siege", "gold", "raid"]},
+		{name: "Enraged", desc: "Wounded enemies go berserk: below half health they attack faster and run faster.", modes: ["hero", "siege", "gold", "raid"]},
+		{name: "Boss Day", desc: "A Minotaur lands every 90 seconds.", siege: "A Minotaur guards the goblin hut.", raid: "The kingdom is led by its Knight Commander.", modes: ["hero", "siege", "gold", "raid"]},
+		{name: "Swift Foes", desc: "Every enemy runs 30% faster.", modes: ["hero", "siege", "gold", "raid"]},
+		{name: "Thieves' Guild", desc: "Raiders steal gold you already mined with every hit. Defeat them to get it back!", modes: ["gold"]},
+		{name: "Glass Castle", desc: "Your castle has half its health.", siege: "The goblin hut slowly rebuilds itself. Don't stop hitting it!", modes: ["siege", "gold"]}
+	];
+	var HEROES = ["Knight", "Lancer", "Ranger", "Priest"];   // Game.HERO_KEYS order
+	var WARLORDS = ["Minotaur", "Hex Shaman", "Troll"];       // Game.WARLORD_KEYS order
+	var SALT_HERO = 0xC2B2AE35, SALT_WARLORD = 0x27D4EB2F, SALT_BLESSING = 0x165667B1;
+	var ISLANDS = ["Sunny Cove", "Twin Hills", "Autumn Ridge", "Frostwater", "The Great Realm"];  // Game.MAPS order
+	var KINGDOMS = ["The Fishing Village", "The Hill Fort", "The Ridge Keep", "The Frost Citadel", "The Royal Fortress"];  // Game.RAIDS (index = island)
+	var SALT_KINGDOM = 0xD3A2646C;
 	function godotHash(s) {  // Godot's String.hash() (djb2, 32-bit)
 		var h = 5381;
 		for (var i = 0; i < s.length; i++) h = (Math.imul(h, 33) + s.charCodeAt(i)) >>> 0;
@@ -338,9 +387,10 @@
 		x = (x ^ (x >>> 16)) >>> 0;
 		return x;
 	}
-	function chain(day, n, step, salt, legacyDiv) {  // same as Game._daily_chain
-		if (day < MIX_FROM || n <= 1) return mod(Math.floor(seedOf(day) / legacyDiv), n);
-		var start = day - step * Math.floor((day - MIX_FROM) / step);
+	function chain(day, n, step, salt, legacyDiv, from) {  // same as Game._daily_chain
+		if (from === undefined) from = MIX_FROM;
+		if (day < from || n <= 1) return mod(Math.floor(seedOf(day) / legacyDiv), n);
+		var start = day - step * Math.floor((day - from) / step);
 		var prev = mod(Math.floor(seedOf(start - step) / legacyDiv), n);
 		for (var d = start; d <= day; d += step) {
 			var r = mix32((seedOf(d) ^ salt) >>> 0) % (n - 1);
@@ -348,21 +398,53 @@
 		}
 		return prev;
 	}
-	function twistIndex(d, n) { return chain(d, n, 3, SALT_TWIST, 7); }
-	function islandIndex(d) { return chain(d, 3, 1, SALT_MAP, 13); }
+	function kingdomIndex(d) { return chain(d, KINGDOMS.length, 4, SALT_KINGDOM, 17, V2_FROM); }  // Game.daily_kingdom
+	function islandIndex(d) {  // Game.daily_map: Raid of the Day plays on its kingdom's island
+		if (d >= V2_FROM && modeOf(d).id === "raid") return kingdomIndex(d);
+		return chain(d, 3, 1, SALT_MAP, 13);
+	}
+	function modeOf(d) { return d >= V2_FROM ? MODES_V2[mod(d - V2_FROM, MODES_V2.length)] : MODES[mod(d, MODES.length)]; }
+	function fitting(list, mode) { return list.filter(function (t) { return t.modes.indexOf(mode.id) >= 0; }); }
+	// The day's rules: [twist] before V2_FROM, [blessing, curse] from it (Game.daily_rules).
+	function rulesOf(d) {
+		var mode = modeOf(d);
+		if (d < V2_FROM) {
+			var fits = fitting(TWISTS, mode);
+			return [fits[chain(d, fits.length, 3, SALT_TWIST, 7)]];
+		}
+		var b = fitting(BLESSINGS, mode), c = fitting(CURSES, mode);
+		return [b[chain(d, b.length, 4, SALT_BLESSING, 7, V2_FROM)], c[chain(d, c.length, 4, SALT_TWIST, 7, V2_FROM)]];
+	}
+	function heroOf(d) {  // Game.daily_hero ("" before V2_FROM: free pick)
+		if (d < V2_FROM) return "";
+		if (modeOf(d).id === "raid") return WARLORDS[chain(d, WARLORDS.length, 4, SALT_WARLORD, 11, V2_FROM)];
+		return HEROES[chain(d, HEROES.length, 1, SALT_HERO, 11, V2_FROM)];
+	}
+	// One line per day, the same as tests/daily_list.tscn prints (to check this copy of the maths).
+	window.tkdDailyLine = function (d) {
+		return "D " + d + " " + modeOf(d).name + "|" + rulesOf(d).map(function (t) { return t.name; }).join(" + ") +
+			"|" + ISLANDS[islandIndex(d)] + "|" + heroOf(d);
+	};
 	function day() { return Math.floor((Date.now() / 1000 - EPOCH) / 86400); }
 	var shown = -1;
 	function update() {
 		var d = day();
 		if (d !== shown) {
 			shown = d;
-			var mode = MODES[mod(d, MODES.length)];
-			var fits = TWISTS.filter(function (t) { return t.modes.indexOf(mode.id) >= 0; });
-			var tw = fits[twistIndex(d, fits.length)];
+			var mode = modeOf(d), rules = rulesOf(d), hero = heroOf(d);
+			var twEl = document.getElementById("today-twist"), cuEl = document.getElementById("today-curse");
+			var heEl = document.getElementById("today-hero");
+			var say = function (label, t) { return label + " - " + t.name + ": " + (t[mode.id] || t.desc); };
 			document.getElementById("today-mode").textContent = mode.name;
-			document.getElementById("today-twist").textContent = "Twist - " + tw.name + ": " + (tw[mode.id] || tw.desc);
+			twEl.textContent = say(rules.length > 1 ? "Blessing" : "Twist", rules[0]);
+			twEl.classList.toggle("blessing", rules.length > 1);
+			cuEl.hidden = rules.length < 2;
+			if (rules.length > 1) cuEl.textContent = say("Curse", rules[1]);
+			heEl.hidden = hero === "";
+			heEl.textContent = (mode.id === "raid" ? "Warlord of the Day: " : "Hero of the Day: ") + hero;
 			document.getElementById("today-desc").textContent = mode.desc;
-			document.getElementById("today-island").textContent = "Island: " + ISLANDS[islandIndex(d)];
+			document.getElementById("today-island").textContent = mode.id === "raid" && d >= V2_FROM
+				? "Kingdom: " + KINGDOMS[kingdomIndex(d)] + " (" + ISLANDS[islandIndex(d)] + ")" : "Island: " + ISLANDS[islandIndex(d)];
 			document.querySelectorAll(".mode-card").forEach(function (c) {
 				c.classList.toggle("is-today", c.getAttribute("data-mode") === mode.id);
 			});
